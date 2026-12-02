@@ -1,0 +1,301 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* DLAYQ Unified Enterprise Palette */
+    --midnight-deep: #101B30;
+    --navy-rich: #172744;
+    --canvas-warm: #F8FAFC;
+    --canvas-neutral: #F1F5F9;
+    --surface-white: #FFFFFF;
+    --ink-primary: #172238;
+    --ink-secondary: #475569;
+    --teal-accent: #087F8C;
+    --teal-bright: #0E9A9A;
+    --blue-accent: #3867D6;
+    --alert-orange: #EA7A22;
+    --critical-red: #D94A51;
+    --success-green: #19856A;
+    --border-soft: #E3E9F1;
+    --font-heading-stack: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-sans-stack: 'DM Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono-stack: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  body {
+    background-color: var(--canvas-neutral);
+    color: var(--ink-primary);
+    font-family: var(--font-sans-stack);
+    font-feature-settings: "tnum";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* Plus Jakarta Sans: Headings, Page Titles, Navigation, Buttons, KPI figures */
+  h1, h2, h3, h4, h5, h6,
+  .font-heading,
+  .font-display,
+  .font-title,
+  .font-kpi,
+  button,
+  nav,
+  .font-nav {
+    font-family: var(--font-heading-stack);
+  }
+
+  /* DM Sans: Body Copy, Tables, Metadata, Form Controls, Tooltips, Supporting Text */
+  p, td, th, input, select, textarea, label, .font-body, .font-sans {
+    font-family: var(--font-sans-stack);
+  }
+
+  /* Technical Codes, Hashes & Short References: IBM Plex Mono */
+  code, pre, kbd, .font-mono {
+    font-family: var(--font-mono-stack);
+    font-feature-settings: "tnum";
+  }
+
+  /* Tabular Numerals for precise numerical and date alignment */
+  .tabular-nums, table, [data-tabular="true"] {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+
+  :focus-visible {
+    outline: 2px solid #2563EB;
+    outline-offset: 2px;
+  }
+}
+
+/* Typography Scale */
+.font-display, .font-heading, .font-kpi {
+  font-family: var(--font-heading-stack);
+}
+
+.font-sans, .font-body {
+  font-family: var(--font-sans-stack);
+}
+
+.font-mono {
+  font-family: var(--font-mono-stack);
+}
+
+/* =========================================================================
+   UNIFIED ENTERPRISE DESIGN SYSTEM TOKENS
+   Crisp neutral surfaces, Cobalt primary CTA, Midnight Slate chrome.
+   ========================================================================= */
+:root {
+  --primary-orange: #2563EB;
+  --primary-orange-gradient: linear-gradient(145deg, #2563EB 0%, #1D4ED8 100%);
+  --primary-orange-hover: linear-gradient(145deg, #3B82F6 0%, #2563EB 100%);
+  --primary-orange-shadow: 0 6px 18px -2px rgba(37, 99, 235, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+
+  --elevation-tactile-card: 0 1px 3px 0 rgba(15, 23, 42, 0.04), 0 6px 18px -4px rgba(15, 23, 42, 0.05);
+  --elevation-tactile-card-hover: 0 4px 10px -2px rgba(15, 23, 42, 0.06), 0 12px 24px -4px rgba(15, 23, 42, 0.07);
+  --elevation-tactile-pill: 0 2px 6px -1px rgba(15, 23, 42, 0.05);
+  --elevation-tactile-dark: 0 6px 20px -2px rgba(0, 0, 0, 0.35);
+  --elevation-recessed: inset 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+
+/* Calm Clean Enterprise Canvas */
+.atmosphere-canvas {
+  background-color: #F4F6FA;
+}
+
+/* Crisp Single-Elevation Card */
+.tactile-card {
+  background: #FFFFFF;
+  border-radius: 16px;
+  border: 1px solid rgba(226, 232, 240, 0.85);
+  box-shadow: var(--elevation-tactile-card);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.tactile-card:hover {
+  box-shadow: var(--elevation-tactile-card-hover);
+}
+
+/* Recessed Inner Surface for data grouping */
+.tactile-card-recessed {
+  background: #F8FAFC;
+  border-radius: 12px;
+  border: 1px solid rgba(226, 232, 240, 0.75);
+}
+
+/* Primary Enterprise Cobalt Action Button */
+.tactile-primary-btn {
+  background: var(--primary-orange-gradient);
+  color: #FFFFFF;
+  font-family: var(--font-heading-stack);
+  font-weight: 600;
+  border-radius: 12px;
+  box-shadow: var(--primary-orange-shadow);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: all 0.18s ease-in-out;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.tactile-primary-btn:hover {
+  background: var(--primary-orange-hover);
+  box-shadow: 0 8px 22px -2px rgba(37, 99, 235, 0.35);
+}
+
+.tactile-primary-btn:active {
+  transform: scale(0.99);
+}
+
+/* Tactile Surface Chip / Pill */
+.tactile-chip {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%);
+  border: 1px solid rgba(203, 213, 225, 0.8);
+  border-radius: 9999px;
+  box-shadow: 0 2px 6px -1px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  font-family: var(--font-sans-stack);
+  font-size: 13px;
+  font-weight: 500;
+  color: #172238;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  transition: all 0.18s ease;
+}
+
+.tactile-chip:hover {
+  background: #FFFFFF;
+  border-color: #94A3B8;
+  transform: translateY(-0.5px);
+  box-shadow: 0 4px 10px -1px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+/* Dark Obsidian Tactile Pill (for segmented controls & status bars) */
+.tactile-dark-pill {
+  background: #111726;
+  border: 1px solid #222E44;
+  border-radius: 9999px;
+  box-shadow: var(--elevation-tactile-dark);
+  color: #E2E8F0;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Floating Tactile Search Pill */
+.tactile-search-bar {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: 9999px;
+  box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 1);
+  display: flex;
+  align-items: center;
+  padding: 4px 6px 4px 16px;
+  transition: all 0.2s ease;
+}
+
+.tactile-search-bar:focus-within {
+  border-color: #FA5A1E;
+  box-shadow: 0 6px 20px -2px rgba(250, 90, 30, 0.15), 0 0 0 3px rgba(250, 90, 30, 0.12);
+}
+
+/* Circular Elevated Action Icon Button (as in Search invoices) */
+.tactile-circular-btn {
+  height: 32px;
+  width: 32px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #E2E8F0 100%);
+  border: 1px solid rgba(203, 213, 225, 0.9);
+  box-shadow: 0 2px 6px -1px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #172238;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tactile-circular-btn:hover {
+  background: #FFFFFF;
+  transform: scale(1.04);
+  box-shadow: 0 4px 10px -1px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+/* 3D Realistic Metallic Toggle Ball */
+.tactile-sphere-thumb {
+  background: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #D8E2ED 50%, #64748B 100%);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+  border-radius: 9999px;
+}
+
+/* Radii & Shadows */
+.rounded-card {
+  border-radius: 18px;
+}
+
+.rounded-btn {
+  border-radius: 12px;
+}
+
+.rounded-modal {
+  border-radius: 20px;
+}
+
+.shadow-soft-sm {
+  box-shadow: 0 1px 3px 0 rgba(16, 27, 48, 0.04), 0 1px 2px -1px rgba(16, 27, 48, 0.04);
+}
+
+.shadow-soft {
+  box-shadow: var(--elevation-tactile-card);
+}
+
+.shadow-soft-lg {
+  box-shadow: 0 14px 34px -4px rgba(16, 27, 48, 0.08), 0 4px 10px -2px rgba(16, 27, 48, 0.04);
+}
+
+/* Custom Scrollbars */
+.custom-scrollbar-dark::-webkit-scrollbar {
+  width: 5px;
+}
+.custom-scrollbar-dark::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar-dark::-webkit-scrollbar-thumb {
+  background: #1e2f4a;
+  border-radius: 9999px;
+}
+.custom-scrollbar-dark::-webkit-scrollbar-thumb:hover {
+  background: #2a3f5f;
+}
+
+.custom-scrollbar-light::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scrollbar-light::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar-light::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+.custom-scrollbar-light::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Print optimizations */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  body {
+    background: white !important;
+    color: black !important;
+  }
+}

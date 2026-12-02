@@ -1,0 +1,6 @@
+{
+  "name": "DLAYQ — Forensic Delay Intelligence Platform",
+  "description": "UK forensic construction delay-analysis and contractual evidence platform for planning specialists, delay experts, and claims consultants.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
